@@ -1,0 +1,1223 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --obsidian: #0E0E0E;
+    --charcoal: #1A1A1A;
+    --smoke: #2A2A2A;
+    --ash: #3D3D3D;
+    --pearl: #F7F4EF;
+    --cream: #EDE8DF;
+    --warm-white: #FAF8F4;
+    --blush: #C4A0A0;
+    --slate: #8A8A8A;
+    --rose-dark: #7A4F4F;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--obsidian);
+    color: var(--pearl);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 15px;
+}
+
+/* ── NAV ── */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(14, 14, 14, 0.92);
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.25);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+nav .brand {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+nav .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav .nav-links a:hover {
+    color: var(--gold);
+}
+
+/* ── LAYOUT ── */
+.page {
+    padding-top: 60px;
+}
+
+/* ── HERO ── */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--obsidian);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-ornament {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    border: 0.5px solid rgba(201, 168, 76, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-ornament::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 0.5px solid rgba(201, 168, 76, 0.06);
+    border-radius: 50%;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 4rem 2rem;
+}
+
+.hero-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-label::before,
+.hero-label::after {
+    content: '';
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.5;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 10vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--pearl);
+    margin-bottom: 0.5rem;
+}
+
+.hero-title em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+}
+
+.hero-desc {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    text-transform: uppercase;
+    line-height: 2;
+}
+
+/* ── SECTIONS ── */
+section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+section.full {
+    max-width: none;
+    padding: 6rem 3rem;
+}
+
+.section-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--pearl);
+    margin-bottom: 0.75rem;
+}
+
+.section-title em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.section-intro {
+    font-size: 14px;
+    color: var(--slate);
+    max-width: 600px;
+    letter-spacing: 0.04em;
+    margin-bottom: 3.5rem;
+    line-height: 1.9;
+}
+
+.divider {
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 1.5rem 0 3rem;
+}
+
+/* ── CARDS ── */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+}
+
+.card {
+    background: var(--charcoal);
+    padding: 2rem 1.75rem;
+    border: 0.5px solid rgba(201, 168, 76, 0.12);
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    background: var(--smoke);
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border: 0.5px solid rgba(201, 168, 76, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.card-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+}
+
+.card-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--pearl);
+    margin-bottom: 0.75rem;
+}
+
+.card-text {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.85;
+}
+
+/* ── FEATURE ROWS ── */
+.feature-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    padding: 3.5rem 0;
+    border-top: 0.5px solid rgba(201, 168, 76, 0.1);
+}
+
+.feature-row:last-child {
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.1);
+}
+
+.feature-num {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 300;
+    color: rgba(201, 168, 76, 0.12);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.feature-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--pearl);
+    margin-bottom: 1rem;
+}
+
+.feature-text {
+    font-size: 13.5px;
+    color: var(--slate);
+    line-height: 1.9;
+}
+
+.feature-text strong {
+    color: var(--gold-light);
+    font-weight: 500;
+}
+
+/* ── COLOR PALETTE ── */
+.palette {
+    display: flex;
+    gap: 0;
+    height: 80px;
+    margin: 2rem 0;
+    overflow: hidden;
+}
+
+.palette-swatch {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.5rem 0.75rem;
+    transition: flex 0.3s ease;
+    cursor: default;
+}
+
+.palette-swatch:hover {
+    flex: 2;
+}
+
+.palette-swatch span {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-family: var(--font-body);
+    font-weight: 500;
+}
+
+.palette-swatch:hover span {
+    opacity: 1;
+}
+
+/* ── PERSONA CARD ── */
+.persona {
+    background: var(--charcoal);
+    border: 0.5px solid rgba(201, 168, 76, 0.15);
+    padding: 2.5rem;
+    margin-bottom: 1.5px;
+}
+
+.persona-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.1);
+}
+
+.persona-avatar {
+    width: 60px;
+    height: 60px;
+    border: 0.5px solid rgba(201, 168, 76, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.persona-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--pearl);
+}
+
+.persona-role {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+}
+
+.persona-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.persona-item-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 0.4rem;
+}
+
+.persona-item-value {
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.7;
+}
+
+/* ── QUOTE ── */
+.quote {
+    padding: 4rem 3rem;
+    border-left: 1px solid var(--gold);
+    margin: 3rem 0;
+    background: rgba(201, 168, 76, 0.03);
+}
+
+.quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.quote cite {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+}
+
+/* ── PILLAR LIST ── */
+.pillar-list {
+    list-style: none;
+}
+
+.pillar-list li {
+    padding: 1.25rem 0;
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.1);
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+}
+
+.pillar-list li:first-child {
+    border-top: 0.5px solid rgba(201, 168, 76, 0.1);
+}
+
+.pillar-num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.5;
+    flex-shrink: 0;
+    min-width: 1.5rem;
+}
+
+
+.pillar-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pearl);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+}
+
+.pillar-text {
+    font-size: 13px;
+    color: var(--slate);
+}
+
+/* ── TAG ── */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 0.5px solid rgba(201, 168, 76, 0.3);
+    color: var(--gold-light);
+    background: rgba(201, 168, 76, 0.05);
+}
+
+/* ── STRATEGY BLOCK ── */
+.strategy-block {
+    background: var(--charcoal);
+    border: 0.5px solid rgba(201, 168, 76, 0.15);
+    padding: 2rem;
+    margin-bottom: 1.5px;
+}
+
+.strategy-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+
+.strategy-block p {
+    font-size: 13.5px;
+    color: var(--slate);
+    line-height: 1.85;
+}
+
+.strategy-block p strong {
+    color: var(--cream);
+    font-weight: 500;
+}
+
+/* ── SEPARATOR ── */
+.section-sep {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    height: 0.5px;
+    background: rgba(201, 168, 76, 0.1);
+}
+
+/* ── FOOTER ── */
+footer {
+    border-top: 0.5px solid rgba(201, 168, 76, 0.15);
+    padding: 4rem 3rem;
+    text-align: center;
+    background: var(--charcoal);
+}
+
+footer .footer-brand {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+footer .footer-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+}
+
+footer .footer-copy {
+    font-size: 11px;
+    color: rgba(138, 138, 138, 0.4);
+    letter-spacing: 0.08em;
+}
+
+/* ── ARCHETYPE BOX ── */
+.archetype-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    margin: 2rem 0;
+}
+
+.archetype-box {
+    background: var(--charcoal);
+    border: 0.5px solid rgba(201, 168, 76, 0.12);
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.archetype-box.primary {
+    border-color: rgba(201, 168, 76, 0.4);
+}
+
+.archetype-box .arch-badge {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+}
+
+.archetype-box .arch-name {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--pearl);
+    margin-bottom: 0.5rem;
+}
+
+.archetype-box .arch-text {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.8;
+}
+
+/* ── VALUE LIST ── */
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5px;
+}
+
+.value-item {
+    background: var(--charcoal);
+    border: 0.5px solid rgba(201, 168, 76, 0.1);
+    padding: 1.5rem;
+}
+
+.value-item .v-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(201, 168, 76, 0.2);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.value-item .v-name {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.value-item .v-desc {
+    font-size: 12px;
+    color: var(--slate);
+    line-height: 1.75;
+}
+
+/* ── INSTAGRAM GRID ── */
+.ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin: 2rem 0;
+}
+
+.ig-post {
+    aspect-ratio: 1;
+    background: var(--charcoal);
+    border: 0.5px solid rgba(201, 168, 76, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.ig-post:hover {
+    background: var(--smoke);
+}
+
+.ig-post-type {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 0.4rem;
+}
+
+.ig-post-desc {
+    font-size: 12px;
+    color: var(--cream);
+    line-height: 1.6;
+    font-family: var(--font-display);
+}
+
+/* ── WHATSAPP SCRIPT ── */
+.wa-message {
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.wa-bubble {
+    background: var(--smoke);
+    border: 0.5px solid rgba(201, 168, 76, 0.15);
+    padding: 1rem 1.25rem;
+    max-width: 80%;
+    font-size: 13.5px;
+    color: var(--cream);
+    line-height: 1.7;
+}
+
+.wa-bubble.brand {
+    background: rgba(201, 168, 76, 0.08);
+    border-color: rgba(201, 168, 76, 0.3);
+    margin-left: auto;
+}
+
+.wa-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+    padding-top: 0.25rem;
+}
+
+/* ── TYPOGRAPHY SPECIMEN ── */
+.type-specimen {
+    margin: 2rem 0;
+}
+
+.type-row {
+    padding: 1.25rem 0;
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.08);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    align-items: baseline;
+}
+
+.type-meta {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+/* ══════════════════════════════════════
+     RESPONSIVE — MÁXIMA COBERTURA
+     Breakpoints: 480 · 640 · 768 · 1024
+  ══════════════════════════════════════ */
+
+/* ── helpers: reusable responsive classes ── */
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+}
+
+.grid-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+}
+
+.grid-1col-gap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5px;
+}
+
+/* ── TABLET (≤ 1024px) ── */
+@media (max-width: 1024px) {
+    section {
+        padding: 5rem 2.5rem;
+    }
+
+    .section-sep {
+        padding: 0 2.5rem;
+    }
+
+    .hero-ornament {
+        width: 440px;
+        height: 440px;
+    }
+
+    /* 3-col grids → 2-col */
+    .grid-3col {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ── LARGE MOBILE / SMALL TABLET (≤ 768px) ── */
+@media (max-width: 768px) {
+
+    /* NAV — hamburger trigger (menu hidden, brand centred) */
+    nav {
+        padding: 0 1.25rem;
+        height: 54px;
+    }
+
+    nav .brand {
+        font-size: 1rem;
+    }
+
+    nav .nav-links {
+        display: none;
+    }
+
+    nav .nav-menu-btn {
+        display: flex;
+    }
+
+    .page {
+        padding-top: 54px;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 92vh;
+    }
+
+    .hero-inner {
+        padding: 3rem 1.25rem;
+    }
+
+    .hero-ornament {
+        width: 280px;
+        height: 280px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 1.75rem;
+    }
+
+    .hero-label::before,
+    .hero-label::after {
+        width: 24px;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(0.9rem, 3.5vw, 1.15rem);
+        margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 3.5rem 1.25rem;
+    }
+
+    section.full {
+        padding: 3.5rem 1.25rem;
+    }
+
+    .section-sep {
+        padding: 0 1.25rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.75rem, 6vw, 2.6rem);
+    }
+
+    .section-intro {
+        font-size: 19px;
+        margin-bottom: 2.5rem;
+    }
+
+    .divider {
+        margin: 1rem 0 2rem;
+    }
+
+    /* CARDS */
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    /* FEATURE ROW */
+    .feature-row {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .feature-num {
+        font-size: 3rem;
+    }
+
+    /* ARCHETYPE PAIR */
+    .archetype-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .archetype-box {
+        padding: 2rem 1.5rem;
+    }
+
+    /* PERSONA */
+    .persona {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .persona-header {
+        gap: 1rem;
+    }
+
+    .persona-name {
+        font-size: 1.35rem;
+    }
+
+    .persona-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* VALUE GRID */
+    .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* QUOTE */
+    .quote {
+        padding: 2rem 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .quote p {
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+    }
+
+    /* PILLAR LIST */
+    .pillar-list li {
+        gap: 0.85rem;
+    }
+
+    /* INSTAGRAM GRID — keep 3 col but smaller cells */
+    .ig-grid {
+        gap: 2px;
+    }
+
+    .ig-post {
+        padding: 0.6rem;
+    }
+
+    .ig-post-desc {
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .ig-post-type {
+        font-size: 7px;
+    }
+
+    /* WHATSAPP */
+    .wa-bubble {
+        max-width: 88%;
+        font-size: 12.5px;
+        padding: 0.85rem 1rem;
+    }
+
+    .wa-label {
+        display: none;
+    }
+
+    /* TYPOGRAPHY SPECIMEN */
+    .type-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+        padding: 1rem 0;
+    }
+
+    .type-meta {
+        margin-bottom: 0.35rem;
+    }
+
+    /* PALETTE — vertical stack on very small */
+    .palette {
+        height: 60px;
+    }
+
+    /* STRATEGY BLOCKS */
+    .strategy-block {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .strategy-block h3 {
+        font-size: 1.15rem;
+    }
+
+    /* FOOTER */
+    footer {
+        padding: 3rem 1.25rem;
+    }
+
+    footer .footer-brand {
+        font-size: 1.6rem;
+    }
+
+    /* INLINE GRIDS — all 2-col inline grids defined with style="" → collapse */
+    .grid-2col {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-3col {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── SMALL MOBILE (≤ 480px) ── */
+@media (max-width: 480px) {
+    nav {
+        padding: 0 1rem;
+    }
+
+    section {
+        padding: 3rem 1rem;
+    }
+
+    .section-sep {
+        padding: 0 1rem;
+    }
+
+    .hero-ornament {
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero-inner {
+        padding: 2.5rem 1rem;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 0.15em;
+    }
+
+    .hero-desc {
+        font-size: 10px;
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 7vw, 2.2rem);
+    }
+
+    .card {
+        padding: 1.25rem 1rem;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-text {
+        font-size: 12.5px;
+    }
+
+    /* Value grid single column on smallest */
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .persona {
+        padding: 1.25rem 1rem;
+    }
+
+    .persona-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .persona-name {
+        font-size: 1.2rem;
+    }
+
+    .quote {
+        padding: 1.5rem 1rem;
+    }
+
+    .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ig-post-desc {
+        font-size: 10px;
+    }
+
+    .type-row>div:last-child {
+        font-size: clamp(0.9rem, 4vw, 1.4rem) !important;
+    }
+
+    .wa-bubble {
+        max-width: 94%;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 2.5rem 1rem;
+    }
+
+    footer .footer-brand {
+        font-size: 1.35rem;
+    }
+
+    footer .footer-tag {
+        font-size: 9px;
+        letter-spacing: 0.15em;
+    }
+}
+
+/* ── HAMBURGER MENU BUTTON (hidden on desktop) ── */
+.nav-menu-btn {
+    display: none;
+    background: none;
+    border: 0.5px solid rgba(201, 168, 76, 0.3);
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-direction: column;
+}
+
+.nav-menu-btn span {
+    display: block;
+    width: 18px;
+    height: 0.5px;
+    background: var(--gold);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-menu-btn.open span:nth-child(1) {
+    transform: translateY(4.5px) rotate(45deg);
+}
+
+.nav-menu-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-menu-btn.open span:nth-child(3) {
+    transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* ── MOBILE MENU DRAWER ── */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    background: rgba(14, 14, 14, 0.97);
+
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.2);
+    z-index: 99;
+    padding: 1.5rem 1.5rem 2rem;
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu a {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    padding: 0.85rem 0;
+    border-bottom: 0.5px solid rgba(201, 168, 76, 0.08);
+    transition: color 0.2s;
+}
+
+.mobile-menu a:last-child {
+    border-bottom: none;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a:active {
+    color: var(--gold);
+}
+
+/* ── INLINE GRID OVERRIDES via JS-added classes ──
+     All style="display:grid; grid-template-columns: X" elements get
+     a data-grid attribute and are controlled by the script below     */
